@@ -53,12 +53,10 @@ print("countries with both:", both["Country Code"].nunique())
 DERIVED = ROOT / "data" / "derived"
 DERIVED.mkdir(parents=True, exist_ok=True)
 panel.to_csv(DERIVED / "panel_full.csv", index=False)
-both.to_csv(DERIVED / "panel_sample.csv", index=False)
 
 years_per_country = both.groupby("Country Code").size()
 print(years_per_country.describe())
 print("saved panel_full.csv rows:", len(panel))
-print("saved panel_sample.csv rows:", len(both))
 
 EXCLUDE = {"SYR"}
 sample = both[~both["Country Code"].isin(EXCLUDE)]
