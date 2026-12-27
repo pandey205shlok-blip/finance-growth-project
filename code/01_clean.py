@@ -40,3 +40,22 @@ print("income long rows, countries only:", len(income))
 print("credit long rows, countries only:", len(credit))
 print("income missing values:", income["gdp_pc"].isna().sum())
 print("credit missing values:", credit["credit_gdp"].isna().sum())
+
+panel = income.merge(credit[["Country Code", "year", "credit_gdp"]],
+                     on=["Country Code", "year"], how="inner",
+                     validate="one_to_one")
+print("merged rows:", len(panel))
+print("duplicate country-years:", panel.duplicated(["Country Code", "year"]).sum())
+both = panel.dropna(subset=["gdp_pc", "credit_gdp"])
+print("rows with both values:", len(both))
+print("countries with both:", both["Country Code"].nunique())
+
+DERIVED = ROOT / "data" / "derived"
+DERIVED.mkdir(parents=True, exist_ok=True)
+panel.to_csv(DERIVED / "panel_full.csv", index=False)
+both.to_csv(DERIVED / "panel_sample.csv", index=False)
+
+years_per_country = both.groupby("Country Code").size()
+print(years_per_country.describe())
+print("saved panel_full.csv rows:", len(panel))
+print("saved panel_sample.csv rows:", len(both))
