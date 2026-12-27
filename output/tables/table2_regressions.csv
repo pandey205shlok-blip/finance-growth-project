@@ -1,0 +1,4 @@
+model,coef_ln_gdp_pc,std_err,p_value,r_squared,n_obs,n_countries
+(1) Pooled,20.22,1.54,0.0,0.466,3855,185
+(2) Year FE,20.6,1.61,0.0,0.471,3855,185
+(3) Country + year FE,3.12,3.67,0.3943,0.893,3855,185
