@@ -59,3 +59,11 @@ years_per_country = both.groupby("Country Code").size()
 print(years_per_country.describe())
 print("saved panel_full.csv rows:", len(panel))
 print("saved panel_sample.csv rows:", len(both))
+
+EXCLUDE = {"SYR"}
+sample = both[~both["Country Code"].isin(EXCLUDE)]
+print("rows dropped as implausible credit values:", len(both) - len(sample))
+print("final sample rows:", len(sample))
+print("final sample countries:", sample["Country Code"].nunique())
+print(sample.nlargest(6, "credit_gdp")[["Country Name", "year", "credit_gdp"]])
+sample.to_csv(DERIVED / "panel_sample.csv", index=False)
